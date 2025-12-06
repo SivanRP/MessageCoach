@@ -17,6 +17,8 @@ The app takes your original message and:
 
 I think it's pretty useful for students, professionals, anyone really. Especially when you're writing something important and want to make sure it sounds right.
 
+**Check out the demo video:** [https://youtu.be/D5mKkuEvuQg](https://youtu.be/D5mKkuEvuQg)
+
 ## Tech Stack
 
 - **Frontend**: React + Vite + TypeScript
