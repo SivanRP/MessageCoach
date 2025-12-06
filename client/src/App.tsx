@@ -1,6 +1,6 @@
 // importing react hooks
 // useMemo for performance, useCallback to prevent re-renders
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 // type definitions
 // tone can only be one of these four options
