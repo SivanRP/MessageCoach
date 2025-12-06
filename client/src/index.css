@@ -1,0 +1,92 @@
+/* reset box sizing for everything */
+* {
+  box-sizing: border-box;
+}
+
+/* root styles - fonts and colors */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color: #1a1a1a;
+  background-color: #f5f7fa;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;  /* makes text look smoother on mac */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;  /* smooth scrolling on ios */
+}
+
+/* body styles */
+/* had to do a lot of tweaking to get scrolling smooth */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;  /* prevent horizontal scroll */
+  /* hardware acceleration for smooth scrolling */
+  /* learned this trick from a stackoverflow post */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* background gradient using pseudo-element */
+/* this is way better than background-attachment: fixed */
+/* that was causing laggy scrolling, this is smooth */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  z-index: -1;
+  /* hardware acceleration */
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* root container */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  /* enable hardware acceleration */
+  transform: translateZ(0);
+  will-change: contents;
+}
+
+/* remove tap highlight on mobile */
+/* makes it feel more native */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* smooth scrolling for textarea */
+textarea {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  /* optimize textarea rendering */
+  transform: translateZ(0);
+  will-change: scroll-position;
+}
+
+/* optimize any scrollable divs */
+div[style*="overflow"] {
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
+}
